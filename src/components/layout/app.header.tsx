@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import {
     HomeOutlined,
+    SettingOutlined,
     UsergroupAddOutlined,
 } from "@ant-design/icons";
 import type { MenuProps } from "antd";
@@ -11,7 +12,7 @@ type MenuItem = Required<MenuProps>["items"][number];
 
 const items: MenuItem[] = [
     {
-        label:<Link to={"/"}>Trang Chủ</Link>,
+        label: <Link to={"/"}>Trang Chủ</Link>,
         key: "home",
         icon: <HomeOutlined />,
     },
@@ -20,8 +21,12 @@ const items: MenuItem[] = [
         key: "user",
         icon: <UsergroupAddOutlined />,
     },
-    
-   
+    {
+        label: "Welcome",
+        key: "SubMenu",
+        icon: <SettingOutlined />,
+        children: [{ label: "Logout", key: "logout" }],
+    },
 ];
 
 const AppHeader = () => {

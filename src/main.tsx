@@ -5,6 +5,9 @@ import "./styles/global.css";
 import { createBrowserRouter, RouterProvider } from "react-router";
 import UserPage from "./pages/user";
 import HomePage from "./pages/home";
+import LoginPage from "./pages/login";
+import { App } from "antd";
+import AppProvider from "./context/app.provider";
 
 const router = createBrowserRouter([
     {
@@ -23,11 +26,17 @@ const router = createBrowserRouter([
     },
     {
         path: "/login",
-        element: <div>Login Page</div>,
+        element: (
+            <App>
+                <LoginPage />
+            </App>
+        ),
     },
 ]);
 createRoot(document.getElementById("root")!).render(
     <StrictMode>
-        <RouterProvider router={router} />
+        <AppProvider>
+            <RouterProvider router={router} />
+        </AppProvider>
     </StrictMode>
 );
