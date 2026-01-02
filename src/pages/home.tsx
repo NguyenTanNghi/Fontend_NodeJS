@@ -1,15 +1,20 @@
-import { useAppContext } from "../context/app.provider";
+import { Space, Typography } from 'antd';
+const { Text } = Typography;
 
 const HomePage = () => {
-    const { theme, setTheme } = useAppContext();
+
     return (
-        <div>
-            Home Page theme = {theme}
-            <div>
-                <button onClick={() => setTheme("dark")}>Dark Theme</button>
-                <button onClick={() => setTheme("light")}>Light Theme</button>
-            </div>
+        <div style={{ padding: 20 }}>
+            <Space direction="vertical">
+                <Text mark>
+                    Bài tập thực hành fullstack 01:
+                </Text>
+                <Text code>- Sử dụng React (TypeScript) để làm giao diện</Text>
+                <Text code>- Gọi APIs backend đã viết với Node.js (Express)</Text>
+                <Text code>- Hoàn thiện CRUD Users</Text>
+            </Space>
         </div>
-    );
-};
+    )
+}
+
 export default HomePage;

@@ -1,67 +1,65 @@
-import type { FormProps } from "antd";
-import { App, Button, Form, Input } from "antd";
-import { loginApi } from "../service/api";
-import { useNavigate } from "react-router";
-import { useAppContext } from "../context/app.provider";
+import type { FormProps } from 'antd';
+import { App, Button, Form, Input } from 'antd';
+import { loginApi } from '../services/api';
+import { useNavigate } from 'react-router';
+import { useAppContext } from '../context/app.provider';
 
 type FieldType = {
     username?: string;
     password?: string;
 };
 
-const LoginPage: React.FC = () => {
+
+
+const LoginPage = () => {
     const { notification } = App.useApp();
     const { setUsername } = useAppContext();
+
     const navigate = useNavigate();
-    const onFinish: FormProps<FieldType>["onFinish"] = async (values) => {
+
+    const onFinish: FormProps<FieldType>['onFinish'] = async (values) => {
         const { username, password } = values;
         try {
             const res = await loginApi(username!, password!);
+
             if (res?.data?.data) {
                 const access_token = res.data.data.access_token;
                 localStorage.setItem("access_token", access_token);
-                setUsername(username!);
-                navigate("/");
+                setUsername(username!)
+                navigate("/")
             }
         } catch (error: any) {
-            const message = error?.response?.data?.message ?? "Login failed";
+            const m = error?.response?.data?.message ?? "unknown";
             notification.error({
-                description: message,
-                message: "Có lỗi xảy ra trong quá trình đăng nhập.",
-            });
+                message: "Có lỗi xảy ra",
+                description: m
+            })
         }
+
     };
 
-    const onFinishFailed: FormProps<FieldType>["onFinishFailed"] = (
-        errorInfo
-    ) => {
-        console.log("Failed:", errorInfo);
+    const onFinishFailed: FormProps<FieldType>['onFinishFailed'] = (errorInfo) => {
+        console.log('Failed:', errorInfo);
     };
+
     return (
-        <div
-            style={{
-                width: 600,
-                padding: 50,
-                margin: "auto",
-            }}
-        >
+        <div style={{
+            width: 600,
+            padding: 50,
+            margin: "auto"
+        }}>
             <Form
                 name="basic"
                 initialValues={{ remember: true }}
                 onFinish={onFinish}
                 onFinishFailed={onFinishFailed}
                 autoComplete="off"
-                layout="vertical"
+                layout='vertical'
             >
                 <Form.Item<FieldType>
                     label="Username"
                     name="username"
-                    rules={[
-                        {
-                            required: true,
-                            message: "Please input your username!",
-                        },
-                    ]}
+                    rules={[{ required: true, message: 'Please input your username!' }]}
                 >
                     <Input />
                 </Form.Item>
@@ -69,15 +67,11 @@ const LoginPage: React.FC = () => {
                 <Form.Item<FieldType>
                     label="Password"
                     name="password"
-                    rules={[
-                        {
-                            required: true,
-                            message: "Please input your password!",
-                        },
-                    ]}
+                    rules={[{ required: true, message: 'Please input your password!' }]}
                 >
                     <Input.Password />
                 </Form.Item>
+
 
                 <Form.Item label={null}>
                     <Button type="primary" htmlType="submit">
@@ -87,6 +81,8 @@ const LoginPage: React.FC = () => {
             </Form>
         </div>
     );
-};
+}
+
+
 
 export default LoginPage;
