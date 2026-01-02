@@ -1,7 +1,13 @@
+import { Outlet } from "react-router";
+import AppHeader from "./components/layout/app.header";
+
 const AppLayout = () => {
     return (
         <div>
-            <h1>Welcome to the Layout Component</h1>
+            <AppHeader />
+            <div className="app-content">
+                <Outlet />
+            </div>
         </div>
     );
 };
