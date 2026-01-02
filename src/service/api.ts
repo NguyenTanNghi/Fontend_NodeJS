@@ -7,4 +7,12 @@ const loginApi = async (username: string, password: string) => {
         password,
     });
 }
-export { loginApi };
+const getAccountApi = async (access_token: string) => {
+    const url = "http://localhost:8080/api/account";
+    return await axios.get(url, {
+        headers: {
+            Authorization: `Bearer ${access_token}`
+        }
+    });
+}
+export { loginApi, getAccountApi };

@@ -1,8 +1,17 @@
-import { createContext, use, useContext, useState } from "react";
+import { createContext, useContext, useState } from "react";
 
 interface IAppData {
     theme: string;
     setTheme: (theme: string) => void;
+    username: string;
+    setUsername: (username: string) => void;
+
+    userInfo: {
+        isAuthenticated: boolean;
+        id: number;
+        username: string;
+    };
+    setUserInfo: (userInfo: any) => void;
 }
 
 const AppContext = createContext<IAppData | null>(null);
@@ -21,7 +30,32 @@ interface IProps {
 
 const AppProvider = (props: IProps) => {
     const [theme, setTheme] = useState<string>("light");
+    const [username, setUsername] = useState<string>("");
+
+    const [userInfo, setUserInfo] = useState<{
+        isAuthenticated: boolean;
+        id: number;
+        username: string;
+    }>({
+        isAuthenticated: false,
+        id: 0,
+        username: "",
+    });
+
     const { children } = props;
-    return <AppContext value={{ theme, setTheme }}>{children}</AppContext>;
+    return (
+        <AppContext
+            value={{
+                theme,
+                setTheme,
+                userInfo,
+                setUserInfo,
+                username,
+                setUsername,
+            }}
+        >
+            {children}
+        </AppContext>
+    );
 };
 export default AppProvider;

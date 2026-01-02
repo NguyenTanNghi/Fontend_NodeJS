@@ -1,8 +1,8 @@
 import type { FormProps } from "antd";
 import { App, Button, Form, Input } from "antd";
 import { loginApi } from "../service/api";
-import { use } from "react";
 import { useNavigate } from "react-router";
+import { useAppContext } from "../context/app.provider";
 
 type FieldType = {
     username?: string;
@@ -11,6 +11,7 @@ type FieldType = {
 
 const LoginPage: React.FC = () => {
     const { notification } = App.useApp();
+    const { setUsername } = useAppContext();
     const navigate = useNavigate();
     const onFinish: FormProps<FieldType>["onFinish"] = async (values) => {
         const { username, password } = values;
@@ -19,6 +20,7 @@ const LoginPage: React.FC = () => {
             if (res?.data?.data) {
                 const access_token = res.data.data.access_token;
                 localStorage.setItem("access_token", access_token);
+                setUsername(username!);
                 navigate("/");
             }
         } catch (error: any) {
